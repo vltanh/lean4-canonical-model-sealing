@@ -1,0 +1,1515 @@
+\documentclass[11pt,reqno,letterpaper]{amsart}
+\usepackage[hmargin=1.1in,top=1.05in,bottom=1.05in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{HTML}{135968}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdftitle={Coherent Sealing for the Berkeley model}]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\N}{\mathcal N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\UB}{\mathrm{UB}}
+\newcommand{\HOD}{\mathrm{HOD}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\pw}[1]{\mathcal P_{\omega_1}(#1)}
+\newcommand{\forcesf}{\Vdash}
+\newcommand{\im}{\mathbin{''}}
+\newcommand{\res}{\upharpoonright}
+\DeclareMathOperator{\Hull}{Hull}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Col}{Col}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\title[Coherent Sealing for the Berkeley model]{Coherent Sealing for the Berkeley model}
+\date{December 28, 2026}
+\begin{document}
+\begin{abstract}
+We give a proposed proof of coherent Sealing for the expanded
+Berkeley model under a proper class of supercompact cardinals,
+using the tower theorems of the Berkeley Inner Model Theory Group.
+The main assertion is a range inclusion on canonical sets of ordinals.
+We compare countable end-extension forcings by proving that the least
+possible order type on a fixed structure agrees with the
+ultrapower computation even at new countable inputs. A second use of this comparison, with
+two different end-extension bounds, gives independence of height.
+The maps agree with supercompact tower and collapse comparisons and preserve
+the club predicate. The expanded model stays the same
+exactly when the forcing adds no countable sequences of ordinals.
+Higher tower images are fixed by lower towers, and the higher
+action on each internal powerset of an ordinal belongs to the model.
+\end{abstract}
+\maketitle
+\section{The comparison problem}
+Let $E$ satisfy ZFC with a proper class of supercompacts. In each
+set extension $P$ use the construction of \cite[Definition 2.2]{B}.
+Write $C_\eta$ for the canonical subsets of $\eta$,
+$F_\eta$ for the ambient club filter on $\pw{C_\eta}$, and
+\[
+ N=\bigcup_{\eta\in\Ord}L(C_\eta)[F_\eta],\qquad
+ \N=(N,\in,\vec F\cap N).
+\]
+Here $\vec F$ codes pairs $(\eta,A)$ with $A\in F_\eta$.
+Superscripts indicate the universe of computation. In particular
+$C_\eta^P=\PP(\eta)\cap N^P$ by \cite[Theorem 2.7]{B}.
+All results about classes are schemes in set theory with definable
+grounds, or may be read with classes. An elementary map is external
+to the two structures. Its graph is definable in the receiving
+universe from set parameters and can be restricted to any set there.
+
+\begin{thm}[Coherent Sealing]\label{main}
+In each extension $N$ satisfies $\mathrm{AD}_{\R}$ and
+$\PP(\R)\cap N=\UB$. For every successive pair $E\subseteq W$
+there is an elementary map
+\[
+                 d_{EW}:\N^E\longrightarrow\N^W .
+\]
+These maps give the identity on trivial extensions and
+$d_{ER}=d_{WR}d_{EW}$ for every chain $E\subseteq W\subseteq R$.
+They send every universally Baire set of reals to its canonical
+interpretation and preserve the external club test on every
+domain in the source. For a countable stationary tower extension at
+a supercompact they agree with the actual generic ultrapower on $N$.
+For a L\'evy collapse below a supercompact their actions on all
+canonical sets of ordinals are the ground tower images.
+The latter normalization determines the system uniquely among coherent
+systems with this property for all sufficiently high such collapses.
+\end{thm}
+
+Berkeley's Theorem 2.5 gives elementary comparisons into a
+collapse after further forcing and invariance of the theory.
+The issue here is whether, in a shared collapse, the range
+from $E$ is contained in the range from $W$. Such inclusion produces
+a map in $W$ with no auxiliary generic. The family comparison
+in \cite[Appendix Z]{FS} treats elements of $\PP(\UB)\cap N$.
+At arbitrary ranks we use order types of unions of countable
+conditions to test each ordinal separately.
+
+For a supercompact $a$ of $P$ write $J_P^a(S)$ for the common image
+of a canonical set of ordinals $S$ by the countable stationary tower
+of height $a$. Use the same notation on ordinals. The formula that
+determines the maps on these parameters is
+\begin{equation}\label{triangle}
+               J_W^\delta(d_{EW}S)=J_E^\delta(S)
+\end{equation}
+for every supercompact $\delta$ of $E$ above the size of a forcing
+presentation of $W$. There is no additional size requirement on $S$.
+For $S$ an ordinal this asserts an inclusion of ordinal ranges.
+For arbitrary $S$ it decides membership at all target ordinals,
+including those outside the pointwise image.
+
+\step{Why the range matters}
+A pointwise trace by itself can lose information. Even the
+ordinary map $n\mapsto n+1$ has empty inverse image on $\{0\}$.
+The proof constructs, for each target ordinal, a countable input
+in a collapse which reads exactly that ordinal. The argument
+works for every set of ordinals in $N$ at once in the sense
+that the same comparison is used at all ranks. The principal
+applications are the exact preservation criterion in
+Theorem~\ref{dist} and the internal graphs of
+Theorem~\ref{graphs}. The continuum example in Section~\ref{limits}
+already follows from the preservation results of \cite{B}.
+
+\step{Status and dependencies}
+This is an unrefereed, AI-assisted proof draft. It takes the results
+of the December 27 manuscript \cite{B} as inputs. In particular it
+does not establish their consistency or use their proposed refutation
+of the HOD conjecture. The main steps are the comparison
+of two end-extension forcings in Lemma~\ref{mix}, the ordinal calculation
+in Lemma~\ref{read}, and the two uses of that calculation in
+Section~\ref{range}. The exact preservation theorem
+(Theorem~\ref{dist}) also uses a choice of a stationary condition
+adapted to the forcing. The construction uses the transport of a
+predicate on sequences of old labels in \cite[Proposition 3.2 and
+Appendices L and Z]{FS}. We give the argument here without assuming
+the Sealing conclusions of that paper. Section~\ref{lean}
+specifies the portion checked in Lean and its mathematical inputs.
+
+\section{Tower inputs and a common collapse}\label{inputs}
+Let $\Q_{<a}$ be the countable stationary tower, $i:P\to M$
+its generic ultrapower, and $F=P[G]$ the tower extension.
+We use the usual stationary tower facts \cite{Larson,Steel}.
+In particular $i(\omega_1)=a$, $M$ is closed under countable
+sequences in $F$, and every element has a representative
+$i(f)(i\im V_\gamma)$ for some $\gamma<a$, enlarging support if
+necessary. The seed $i\im X$ is countable in $M$ when $|X|^P<a$.
+For arbitrary such $X$ reindex by a bijection in $P$. A stationary
+set of countable subsets of $X$ can be used as a condition after
+this reindexing. We use the following further inputs.
+\begin{enumerate}
+\item By \cite[Theorem 2.3]{B}, the ordinal action is independent
+of $G$, and sets of ordinals have generic-independent image exactly
+when canonical. Each such image belongs to $P$ by deciding its
+bits below a fixed ordinal bound. These operations are definable
+uniformly by the forcing relation, using set-sized initial segments
+of the ultrapower. Also $\N^M=\N^F$.
+\item Put $\C_a=\Col(\omega,{<}a)$. In a common further extension
+there is a companion $U=P[H]$ by $\C_a$ with $\N^U=\N^F$.
+The two sides have the same countable ordinal sequences. We use
+the proof in \cite[Theorems 2.3 and 2.31]{B}, where $F[H]$
+is a countably distributive proper extension of each side.
+\item For context, \cite[Theorem 2.24]{B} gives preservation
+of canonical sets and their images at $\delta$ for small
+countably distributive proper forcing. Corollary~\ref{preserve}
+below derives the forward preservation needed for the
+height comparison without the properness hypothesis. The
+argument uses the common countable sequences in the companion.
+Small forcings can always be relabelled in $V_\delta$.
+\end{enumerate}
+The companion construction can be taken of bounded set size
+depending on the height, for instance using the end-extension
+forcing on bounded collapse generics and its quotient in \cite{B}.
+We will take a larger supercompact above these sizes when needed.
+
+A forcing of size $<a$ followed by $\C_a$ gives a $\C_a$-extension.
+Conversely, a $\C_a$-extension containing an intermediate small
+generic is a $\C_a$-extension of that intermediate universe. Indeed
+the $a$-chain condition puts the small generic in a bounded initial
+collapse. Use the intermediate model theorem and absorb its small
+quotient in the tail. These are the standard collapse equivalences
+\cite{Jech}. Each sequence of old labels of length $\omega$ in
+a collapse occurs at a bounded stage.
+
+\begin{lem}[Descriptions]\label{descriptions}
+In any $\C_a$-extension $U$ of $P$ there is an elementary
+comparison $e^a_{PU}:\N^P\to\N^U$ taking ordinals and canonical
+sets of ordinals to their $J_P^a$-values. In a companion this is
+$i\res N^P$.
+\end{lem}
+\begin{proof}
+Each $x\in N^P$ has a finite construction description in a level
+of $L(C_\eta)[F_\eta]$ from ordinals and individual members of
+$C_\eta$, with the generator and predicate specified by $\eta$.
+This follows by induction on the first level of appearance, using
+set satisfaction and substituting finite descriptions. For the
+transitive base include ordinals as needed. Recompute the level
+with the indicated images, using the generator and predicate at
+$J_P^a(\eta)$. In a companion this gives $i(x)$ by the equality
+of the expanded structures. All individual image parameters are
+ground sets. Weak homogeneity of $\C_a$ therefore gives existence,
+independence of descriptions and transfer of each fixed formula
+in every collapse. This argument is uniform for evaluating
+descriptions and needs no truth predicate for the proper class.
+\end{proof}
+
+\section{Two end-extension orders}
+Fix a supercompact $\delta$ of $E$, a poset $P_0\in V_\delta^E$
+of size $<\delta$, and $W=E[g]$ by $P_0$. Allow the trivial forcing.
+Take a sufficiently large inaccessible $\lambda>\delta$ in $E$.
+Put $B_n=V_{\lambda+n}^E$, $B=\bigcup_{n<\omega}B_n$.
+Fix in $E$ a normal fine $\delta$-complete measure $D$ on
+$I=\PP_\delta(B)$. Write $s_n(\sigma)=\sigma\cap B_n$.
+
+We use a countable list of finitary operations on $B$, called
+$\mathfrak B$. For a universe $L$ containing these data let $P^L$
+be the poset of nonempty countable $\mathfrak B$-closed subsets of
+$B$ in $L$. An extension includes the old set and end-extends its
+intersection with $\delta$. Every new ordinal below $\delta$ must
+exceed every old one below $\delta$. In particular $\delta$ denotes
+the same ordinal even in an outer collapse. The forcing is countably
+closed by unions. Write
+\[
+ X[\sigma]=\Hull_{\mathfrak B}(X\cup\{s_n(\sigma):n<\omega\}),
+ \qquad o_\xi=\otp(\bigcup\dot K\cap\xi)\quad(\xi<\lambda)
+\]
+for the enlarged hull and the order type in a $P^L$-generic filter
+$K$. Subscripts on $\Hull$ specify the operations being used.
+The hull uses all finite compositions. The construction here refines
+the argument of \cite[Section 2.4]{B} based on \cite{Pov}.
+
+\subsection*{Closure operations}
+Include pairing, projections, finite tuples, evaluation of set
+functions, and the natural numbers as constants. For $\gamma<\delta$
+include a uniform injection of $V_\gamma^E$ into a cardinal
+$<\delta$ with operations giving the bound, the code and the
+inverse. Use bounds $<a$ for $\gamma<a$ whenever $a\le\delta$
+is inaccessible. Use defaults on inappropriate arguments. Any
+term with two finite blocks of inputs may be written as a binary
+term $t(z,y)$ by packing each block into a tuple. In particular
+the first block can be packed using just the old pairing operations.
+
+\step{Tables on old labels}
+For $s=s_m(\sigma)$ put $d_s=\sup(s\cap\delta)$.
+In $E$, for $z\in B_n$ form the table
+\begin{equation}\tag{T}\label{table}
+ T_s(z)=\{(u,p,\gamma)\in s\times P_0\times d_s:
+        p\forcesf u(\check z)=\check\gamma\}.
+\end{equation}
+Use names $u$ for partial graphs, requiring the indicated unique
+value. We use a second copy of this construction for trivial
+forcing with the entry test $u(z)=\gamma$ on actual graphs.
+Fix a code for each possible ground table by an ordinal below
+$b(s,n)<\delta$. Such a bound exists since $|s|,|P_0|,d_s<\delta$
+and $\delta$ is strongly inaccessible. The size of $B_n$ never
+enters the bound. For each $n$ include operations giving
+\[
+ b(s,n),\qquad c(s,n,z)=\operatorname{code}_{s,n}(T_s(z)),
+ \qquad r(s,n,c).
+\]
+The last returns, if possible, a $z'\in B_n$ having code $c$,
+using a fixed ground well-order. Include, for every ground term
+$t$ and every $n$, the operation on $y$ giving the partial graph
+of $z\mapsto t(z,y)$ on $B_n$ with values below $\delta$.
+Each fragment and each of these graphs belongs to $B$ by the
+finite rank margin. The tables use old arguments only.
+
+\step{Limits}
+For every term on a finite tuple $x$ and finitely many fragments
+$s_n(\sigma)$, include the operation on $(x,\beta)$ returning
+its unique constant value below $\beta<\delta$ on a $D$-large
+set if such a value exists. Carry out all closure requirements
+in countably many rounds. Every term in the final language uses
+finitely many symbols and so occurs at a finite round.
+
+In $W$ the filter generated by $D$ on the old $I$ is a
+$\delta$-complete ultrafilter $D_W$. For a name for a subset
+of $I$, partition $I$ by the ground Boolean value of membership.
+There are $<\delta$ values, so one fiber belongs to $D$. For
+completeness, a sequence of $<\delta$ old measure-one sets in
+$W$ is covered by an old list of length $<\delta$ by counting
+possible values. In particular any $D_W$-large set includes
+a member of $D$.
+
+\begin{lem}[Mixed amalgamation]\label{mix}
+Let $a\le\delta$ be supercompact in $W$. On
+$B^*=V_{\lambda+\omega}^W$ one can choose countably many
+operations $\mathfrak D$ as below. Let $Q$ be the forcing of
+nonempty countable $\mathfrak D$-closed sets, ordered by
+end-extension at $a$. For $X\in P^W$, $Y\in Q$, $X\subseteq Y$,
+for $D_W$-almost all $\sigma$,
+\[
+ X[\sigma]\le_{P^W} X,\qquad
+ \forall Z\le_{P^W} X[\sigma]\ \exists Y'\le_Q Y\ (Z\subseteq Y').
+\]
+One may also take $Q$ on $B$ with the same operations
+$\mathfrak B$ and cut $a$, including $Q=P^W$ when $a=\delta$.
+\end{lem}
+\begin{proof}
+Extend the old operations to $B^*$, agreeing on old arguments.
+Use the same tuple conventions. Include the coding and inverse
+operations at all $\gamma<a$ for $V_\gamma^W$ with bounds $<a$,
+and the limit operations for new terms on the old fragments
+using $D_W$ and bounds below $a$.
+For each new term $t$ and each $n$ include an operation taking
+$y$ to an old $P_0$-name $u$ for the partial graph
+\[
+        z\in B_n\longmapsto t(z,y)
+                   \quad\text{when } t(z,y)\in\delta.
+\]
+This works even if $y$ is new. The graph is a subset of the
+old set $B_n\times\delta$. Give it a name consisting of check
+names for pairs and conditions from antichains deciding
+membership. Check names of elements of $V_\lambda^E$ have
+rank below $\lambda$, by induction using inaccessibility and
+the fixed rank bound on $P_0$. Each finite rank step increases
+the bound by at most a fixed finite amount. Thus $u\in B$.
+Make these choices in $W$ and again take countably many rounds.
+For $Q$ on $B$ one uses the actual graph operation of
+$\mathfrak B$ and the trivial table. Finite tuples of old
+labels are old, also when the closed set is new.
+
+\step{Choosing the sample before the extension}
+Write $Y^+=\Hull_{\mathfrak D}(Y\cup\{s_n(\sigma):n<\omega\})$,
+using $\mathfrak B$ in the single-structure case.
+Almost everywhere $Y^+$ end-extends $Y$ at $a$.
+Indeed, for each parameter tuple from $Y$, term and
+$\beta\in Y\cap a$, either its value is almost never below
+$\beta$ or it is constant there modulo $D_W$ by completeness.
+In the second case the limit operation puts the answer in $Y$.
+Intersect the countably many requirements. The same proof
+applies to $X[\sigma]$ at $\delta$, since for old terms
+on old parameters the ground limits still work.
+It also works in $E$ for an old closed $X$ of size $<\delta$.
+By normality and fineness we can require $\sigma\cap\delta=d$
+a limit ordinal, $Y\cap B\subseteq\sigma$, and $d$ above
+$Y\cap a$. The generated measure suffices for countably many
+requirements in $W$. In particular every $d_{s_m(\sigma)}=d$.
+Fix such a $\sigma$. We have $X[\sigma]\subseteq Y^+$.
+
+\step{Copying an argument}
+Let $Z\le X[\sigma]$. To prove that
+$Y'=\Hull_{\mathfrak D}(Z\cup Y)$ end-extends $Y$, suppose
+$\gamma=t(z,y)<\beta$ for $\beta\in Y\cap a$, $z\in Z$, $y\in Y$.
+Every relevant value has this form by packing the tuples.
+Take $n$ with $z\in B_n$. Its graph name $u$ for the given
+$y,n,t$ lies in $Y\cap B$, hence in some $s=s_m(\sigma)$.
+The code $c=c(s,n,z)$ lies in $Z$ and is below
+$b(s,n)\in X[\sigma]\cap\delta$. End-extension at $\delta$
+puts $c$ in $X[\sigma]$. Therefore
+\[
+ z'=r(s,n,c)\in X[\sigma]\cap B_n,\qquad T_s(z')=T_s(z).
+\]
+As $\gamma<d$, the truth lemma gives $p\in g$ with
+$(u,p,\gamma)\in T_s(z)$. The same entry for $z'$ yields
+$t(z',y)=\gamma$. For the trivial table this follows directly
+by evaluation. Both arguments now lie in $Y^+$, so
+$\gamma\in Y^+$. Since $\gamma<\beta\in Y\cap a$,
+end-extension at $a$ puts $\gamma$ in $Y$. This proves the
+claim for all $Z$ with the same sample. We assert neither
+that $Z$ lies in $\sigma$ nor that $Y^+\cap a=Y\cap a$.
+\end{proof}
+
+\subsection*{Minimum possible order types}
+For a condition $X\in P^L$ let $\operatorname{Val}_\xi^L(X)$ be the nonempty
+set of ordinals which some extension of $X$ forces equal to
+$o_\xi$. Put
+\[
+                  m_\xi^L(X)=\min \operatorname{Val}_\xi^L(X).
+\]
+This is computed by the ordinary set forcing relation. For
+$z\in (B^\omega)^L$ use the abbreviation
+$m_\xi^L(z)=m_\xi^L(X_z)$, where
+$X_z=\Hull_{\mathfrak B}(\ran z)$.
+
+\begin{lem}[Decisions]\label{decide}
+For $X\subseteq Y$ in $P^W$ we have
+$m_\xi^W(X)\le m_\xi^W(Y)$. For $D_W$-almost all $\sigma$,
+$X[\sigma]$ forces $o_\xi=m_\xi^W(X)$.
+\end{lem}
+\begin{proof}
+In a generic through $Y$ let $A$ be the union.
+Every ground condition included in $A$ is included in a
+single member of the filter. For a fixed such candidate enumerate
+it in $W$. Successively strengthen to include each point if
+possible, and otherwise force its absence. Countable closure
+makes this dichotomy dense.
+
+Force once more on the suborder of $P^W$ consisting of conditions
+included in $A$, starting at $X$. Each old dense set $D'$ is
+dense on this suborder. Indeed, fix $X_0$ included in $A$ and
+a filter member including it. Below any stronger member use
+Lemma~\ref{mix} with $Q=P^W$ to choose a sample, extend
+$X_0[\sigma]$ into $D'$, and strengthen the member to include
+this extension. Thus it is dense below the original member to
+contain a $D'$-extension of $X_0$. The second generic generates
+a $W$-generic with union included in $A$. Its order type below
+$\xi$ is at most that of $A\cap\xi$. Starting with a generic
+realizing $m_\xi^W(Y)$ gives the first assertion.
+
+Choose $Y\le X$ deciding the minimum at $X$. Apply
+Lemma~\ref{mix} to this pair. If $Z\le X[\sigma]$ decided a
+larger value, some $Y'\le Y$ would include $Z$ and the first
+assertion would give $m_\xi^W(Z)\le m_\xi^W(Y')=m_\xi^W(X)$,
+a contradiction. No smaller value is possible by strengthening.
+\end{proof}
+
+\begin{lem}[Pointwise genericity]\label{point}
+Let $i:W\to M\subseteq F=W[G]$ be a tower map at $a\le\delta$
+as in Lemma~\ref{mix}. For $X\in P^F$, $i\im X\in i(P^W)$.
+If $K$ is $P^F$-generic over $F$, the pointwise conditions
+$i\im X$ for $X\in K$ generate an $M$-generic filter on
+$i(P^W)$. Consequently
+\begin{equation}\label{pointwise}
+    \operatorname{Val}_\xi^F(X)\subseteq i(\operatorname{Val}_\xi^W)(i\im X).
+\end{equation}
+In particular a decision of $\beta$ by $i\im X$ in $M$ is
+a decision of that same ordinal by $X$ in $F$.
+\end{lem}
+\begin{proof}
+We first verify the seed argument of \cite[Theorem 2.16]{B}
+for $Q$ on $B^*$ with the additional operations. When $W=E$
+we can use $\mathfrak B$ itself on $B^*=B$ with cut $a$. In $F$ the filter
+$H_*$ generated on $i(Q)$ by $i\im A$, for $A\subseteq B^*$
+closed of size $<a$ in $W$ with $A\cap a$ an ordinal, is
+$M$-generic. The generators are countable in $M$, directed by
+enlarging $A$, and have union $i\im B^*$. For directedness
+close the union of two supports under the operations and under
+predecessors below $a$, alternating countably many times.
+Inclusion of these supports gives end-extension of the seeds
+because their intersections with $a$ are initial segments.
+Suppose a tower
+condition forces avoidance of a dense set, represented by
+$i(f)(i\im V_\gamma^W)$ below a stationary condition $b$ on
+$V_\gamma^W$, for $\gamma<a$. In $W$ the family
+\[
+ \{Y\in\pw{B^*}:Y\cap V_\gamma\in b,\
+                           Y\in f(Y\cap V_\gamma)\}
+\]
+must be nonstationary. Otherwise supercompactness reflects it
+to a generator support $A$ containing $V_\gamma$ as a subset.
+For this reflection use the pointwise image $j\im B^*$ under a sufficiently closed
+supercompactness embedding $j$ with critical point $a$.
+This seed is closed under the image operations and intersects
+$j(a)$ in $a$. Pull a club function on the seed back to
+$B^*$ and apply stationarity there. The image of the resulting
+countable witness is its pointwise image, which proves
+stationarity on the seed. Reflect back by elementarity. Reindex
+$A$ into $V_a$ identically on $V_\gamma$. The reflected stationary
+condition below $b$ then forces
+$i\im A\in i(f)(i\im V_\gamma^W)$ by the seed test, contradicting
+avoidance. Here we use the standard support reduction for a
+name of a member of the ultrapower. First choose a representative
+below a condition, then increase the support of both to
+$V_\gamma^W$ and take the inverse projection in the representative.
+
+Take closure functions avoiding the displayed family. The
+restrictions of their graphs to inputs and outputs of bounded
+finite levels $V_{\lambda+n}^W$ belong to $B^*$. Put all these
+countably many fragments and $V_{\gamma+2}$ pointwise into a
+generator support, also including the bound coding $V_\gamma$.
+Every $i(Q)$-extension of its seed is closed under the image
+functions, by evaluation of their fragments. Indeed each
+argument tuple and its value have ranks below some common
+$i(\lambda)+n$, since $i$ fixes $\omega$. It cannot add an
+element of $i(V_\gamma)$ since this would add an ordinal code
+below an old bound at the end-extension cut. Every old code at that seed is the
+image of a ground code, so its decoded value is in
+$i\im V_\gamma$. Hence no extension
+meets the dense set. Such an extension would have intersection
+$i\im V_\gamma$ with $i(V_\gamma)$, which belongs to $i(b)$,
+and would belong to the image of the avoided family despite
+being closed under its avoidance functions. This contradicts
+density.
+
+For $X$ as in the lemma, countable closure of $M$ in $F$ puts
+$i\im X$ in $M$. Closure under the image operations follows
+from finitarity. There is a generator including $i\im X$ since
+every countable sequence of ground labels in $F$ is covered by a ground set of
+size $<a$. For the latter use a ground well-order and the common
+collapse of Section~\ref{inputs}, then a bounded stage of that
+collapse. For any dense $D'\in M$ in $i(P^W)$, apply the image
+of Lemma~\ref{mix} inside $M$ below this generator and each
+stronger $i(Q)$-condition. Densely one includes a condition
+$Z\in D'$ extending $i\im X$. By genericity of $H_*$ one such
+$Z$ lies inside $i\im B^*$, and thus inside $i\im B$ since
+$Z\subseteq i(B)$. Its pullback is a countable condition of
+$P^F$ extending $X$, with pointwise image $Z$. This proves the
+required density for each $D'$. The dense set below the
+generator uses only $i\im X$, $D'$ and parameters of $M$.
+Its pullback is a set in $F$ by definability of the tower map
+there. No generic over $M$ is being asked to meet an arbitrary
+external dense set.
+
+Pointwise images preserve the order. The union of the resulting
+generic is $i\im(\bigcup K)$, with the same order type below
+$i(\xi)$ as $\bigcup K$ below $\xi$. This proves
+\eqref{pointwise}.
+\end{proof}
+
+If $a=\delta$, $\operatorname{Val}_\xi^F(X)=\operatorname{Val}_\xi^U(X)$ in a companion $U$. Indeed $P^U=P^F$ by agreement
+on countable sequences of old labels. Conflicting decisions
+could be evaluated in a common generic over a further universe
+containing both sides. Order type of that same union is absolute.
+More explicitly, a decision below $X$ on either side
+excludes every contrary stronger decision on the other side
+and hence is itself forced there.
+
+\section{Reading an ordinal in the tower extension}
+Keep $B,\delta,D$ fixed. In the notation of Lemma~\ref{point}
+put $z^i(n)=i(z(n))$ for $z\in(B^\omega)^F$. The arguments
+are old labels, even if the sequence itself is new.
+
+\begin{lem}[Minimum comparison]\label{read}
+For every $X\in P^F$,
+\begin{equation}\label{minid}
+                  m_\xi^F(X)=i(m_\xi^W)(i\im X).
+\end{equation}
+Here the function on the right acts on image conditions.
+In sequence notation the same equality holds with $z$ and $z^i$.
+When $a=\delta$, $m_\xi^U(X)=m_\xi^F(X)$ in the companion.
+\end{lem}
+\begin{proof}
+Put $\beta=i(m_\xi^W)(i\im X)$. The inclusion of possible
+values in~\eqref{pointwise} gives $m_\xi^F(X)\ge\beta$.
+
+\step{A sample for the image decision}
+In $M$ apply the image of Lemma~\ref{decide} at $i\im X$.
+The set of samples deciding $\beta$ contains $i(A)$ for some
+$A\in D$. Indeed any member of $i(D_W)$ is represented on
+a support $V_\gamma^W$, $\gamma<a$, by a function which
+can be taken to have values in $D_W$ everywhere by changing it
+off the set selected by the tower. Intersect the fewer than $a$
+possible values in $W$, then shrink to an old $A\in D$.
+This is the small support argument of \cite[Lemma 4.5(1)]{Steel}.
+
+\step{A sample that also end-extends the new input}
+By the covering argument of Lemma~\ref{point}, cover $X$ by
+$H\subseteq B$ in $W$ of size $<a$. In $W$ intersect the
+limit requirements in Lemma~\ref{mix} for all finite tuples
+from $H$, all terms and all bounds in $H\cap\delta$.
+More explicitly, for each such tuple $x$, bound $\nu$ and
+term $t$ retain the large set on which
+\[
+    t(x,\vec s(\sigma))<\nu\quad\Longrightarrow\quad
+    t(x,\vec s(\sigma))=\ell_t(x,\nu),
+\]
+where $\ell_t$ is the corresponding old limit operation.
+If the antecedent is almost never true, keep its complement.
+There are fewer than $\delta$ requirements. Choose $\sigma$
+in that intersection and in $A$. For parameters and bounds
+from $X$, closure under $\ell_t$ puts the answer in $X$
+itself. Hence $X[\sigma]\le X$ in $F$. Using just an
+end-extension of the covering set would not give this conclusion.
+
+Now $i(\sigma)\in i(A)$, and the image hull at this sample
+is exactly $i\im(X[\sigma])$. Its extra generators are
+$i(s_n(\sigma))$ and the operations are finitary. By
+Lemma~\ref{point} the condition $X[\sigma]$ forces $\beta$
+in $F$. This proves the reverse inequality. For the sequence version apply $i$ to the separate function
+$z\mapsto m_\xi^W(X_z)$ and use
+$\Hull_{i(\mathfrak B)}(\ran z^i)=i\im X_z$. The companion
+assertion follows from equality of possible values after
+Lemma~\ref{point}. The proof uses no completeness of the
+old measure in the tower extension.
+\end{proof}
+
+For any set of ordinals $S$ in $W$ define the predicate
+\[
+           R_W(S,\xi)=\{z\in(B^\omega)^W:m_\xi^W(z)\in S\}.
+\]
+With the sequence convention in~\eqref{minid}, elementarity
+now gives the following identity on \emph{all} sequences in $F$:
+\begin{equation}\label{sign}
+   z^i\in i(R_W(S,\xi))\quad\Longleftrightarrow\quad
+                   m_\xi^F(z)\in i(S).
+\end{equation}
+When $z\in W$ is old, $z^i=i(z)$ and thus
+$m_\xi^F(z)=i(m_\xi^W(z))$. For $a<\delta$ the right hand
+side of~\eqref{sign} is precisely membership in $R_F(i(S),\xi)$,
+with the original ground operations.
+
+\begin{lem}[Exact input]\label{hit}
+For every $\xi<\lambda$ some closed $X\subseteq B$ in $E$
+of size $<\delta$ satisfies~\eqref{exact} below.
+\end{lem}
+\begin{proof}
+Take a tower $i$ at $\delta$ over $E$. Use the seed filter in
+Lemma~\ref{point} for the single structure on $B$ with cut
+$\delta$. Its union is $i\im B$, whose intersection with
+$i(\xi)$ has order type $\xi$. By the truth lemma some
+generator $i\im X$ forces $o_{i(\xi)}=\xi$ in the ultrapower,
+for a closed $X\in E$ of size $<\delta$. In its companion,
+$X$ is countable, and Lemma~\ref{point} transfers that
+decision. Weak homogeneity gives in \emph{every}
+$\C_\delta$-extension $U$ of $E$
+\begin{equation}\label{exact}
+                   X\forcesf_{P^U} o_\xi=\xi,\qquad
+                   m_\xi^U(X)=\xi .
+\end{equation}
+Only the ground parameters $X,\mathfrak B,\delta,\xi$ and
+the underlying alphabet are needed for this assertion.
+
+\end{proof}
+
+\begin{lem}[Common ordinal representatives]\label{commonrep}
+Suppose $W=E[g]$ adds no countable ordinal sequences and the
+forcing has size $<\delta$, where $\delta$ is supercompact in $E$.
+For each ordinal $\xi$ there are $X,f$ in $E$ with $|X|^E<\delta$
+and $f:\pw{X}\to\Ord$ such that
+\[
+                          k(f)(k\im X)=\xi
+\]
+for every tower $k$ at $\delta$ over either universe.
+\end{lem}
+\begin{proof}
+Take $\lambda>\xi$ and use the operations for the given
+forcing. Choose $X$ by Lemma~\ref{hit} and put
+$f(b)=m_\xi^E(\Hull_{\mathfrak B}(b))$. The empty tuple is
+allowed, since the language has constants. With no new countable
+ordinal sequences $P^E=P^W$ and the minima agree by the common
+generic argument after Lemma~\ref{point}. Thus $f$ has the same
+definition using $m_\xi^W$. In any tower $k$ over either universe
+the seed $k\im X$ is closed under the image operations. By
+Lemma~\ref{read}, $k(f)(k\im X)=m_\xi^U(X)$ in its companion
+$U$. This is $\xi$ by~\eqref{exact}, since $U$ is a collapse of $E$.
+\end{proof}
+
+\begin{cor}[Preservation of representatives]\label{preserve}
+Under the assumptions of Lemma~\ref{commonrep}, every old
+ordinal-valued function representing a fixed ordinal at
+$\delta$ continues to represent it. Every old canonical set
+of ordinals remains canonical with the same $\delta$-image.
+\end{cor}
+\begin{proof}
+Here a representative has support of size $<\delta$ and
+constant forced evaluation at its pointwise seed.
+For a representative $h$ of $\xi$ compare it with $f$ from
+Lemma~\ref{commonrep} on the union of their supports, projecting
+to the two domains. They agree on a club in $E$, since otherwise
+a stationary condition forces a disagreement. The club persists
+in $W$ because there are no new countable subsets of the
+support. For a canonical $S$ apply the same argument to the
+club witnessing either sign of $f(b)\in S$, for each $\xi$.
+This proves agreement of every bit. Use \cite[Theorem 2.3(2)]{B}
+for canonicity.
+\end{proof}
+
+Here is the form of tree transport needed to pass to a different
+tower. The proof is included to account for new countable subsets of
+high-rank ground sets.
+
+\begin{lem}[Transport on an arbitrary alphabet]\label{trees}
+Let $L$ be a set in $E$, $R\subseteq L^\omega$ in $E$,
+and $\psi(z)$ a formula with fixed ground parameters. Suppose
+that for every tower $i$ over $E$ at $\delta$ and its companion
+$U$,
+\[
+                z^i\in i(R)\quad\Longleftrightarrow\quad
+                    U\models\psi(z)\qquad(z\in (L^\omega)^U).
+\]
+Then there are ground trees $T_+,T_-$ projecting to complementary
+sets on $L^\omega$ in the ground, every small extension and every
+$\C_\delta$-extension. They decide $R$ in the ground, $\psi$ in
+the collapse, and the sign forced for $\psi$ by a subsequent
+collapse in a small extension. If $W$ is small and
+$R'=p[T_+]^W$, then for the tower $k$ over $W$ at $\delta$
+with companion $U$,
+\[
+              z^k\in k(R')\quad\Longleftrightarrow\quad
+                       U\models\psi(z)\qquad(z\in (L^\omega)^U).
+\]
+\end{lem}
+\begin{proof}
+For a poset $P\in V_\delta^E$ and a name for a sequence use
+labelled maximal antichains deciding its entries. We use a set
+of such presentations, including trivial forcing. By weak
+homogeneity of the collapse take $p\in P$ deciding which sign
+will be forced after the small generic. Such $p$ are dense.
+By absorption the decision applies in any collapse containing
+the given ground generic through $p$.
+
+For each deciding presentation take a tagged structure of size
+$<\delta$ containing as individual points the conditions, all
+ground dense subsets of $P$ and the labels used, with the relevant
+relations. Include dummy points if necessary. For club many
+countable subsets $b$ containing $p$, every directed system of
+conditions in $b$ through $p$ meeting all dense sets listed in
+$b$ by points in $b$, and reading each antichain in $b$ with a
+label in $b$, gives a sequence with the specified sign for $R$.
+A reading requires an element of the directed system
+below a member of the indicated antichain, with that member
+and its label listed in $b$. Take the antichain indices and
+$p$ as constants. All sets of tags can be reindexed below
+$\delta$, regardless of the ranks of the labels. If the
+assertion fails on a stationary set, use it as a tower condition.
+At the pointwise seed a counterexample in the ultrapower pulls
+back to a directed system meeting \emph{all} ground dense sets.
+Its upward closure is generic. It lies in the companion by the
+countable-sequence agreement, since the poset has become countable.
+Since the full set of ground dense sets was listed pointwise at the seed,
+the labels read in the ultrapower are the pointwise images of
+the labels read in the companion. This contradicts the hypothesis.
+For trivial forcing it also shows directly that the subsequent
+collapse sign is the old sign.
+
+Fix finitary operations witnessing each such club. A branch
+certificate lists the presentation, a countable set closed under
+the operations, the directed system, and natural number indices
+witnessing closure, directedness, meetings and the antichain
+readings. Require all listed conditions to be in the listed set
+and the readings to give the input sequence. Each check is finite
+once its indices are supplied. Listing witnesses for all the
+checks gives trees by rejecting a finite node once a visible check
+fails. Take the disjoint union over presentations of each sign.
+The product tree identifying inputs for opposite signs has no
+branch in $E$, so its rank precludes conflict in every extension.
+For a new sequence in a small extension choose a presentation
+and a deciding $p$ in the generic. Close a countable set also
+under choices from the generic for the required meetings,
+readings and common strengthenings. The resulting certificate
+gives coverage. Its sign is the forced one, and disjointness
+rules out any certificate of the opposite sign. This proves coverage and correctness in a collapse
+by the bounded-stage property.
+
+Finally in $W$ the two projections imply respectively membership
+and nonmembership in $R'$. Transfer both implications by $k$.
+A branch in $U$ can be coded by a countable sequence of old
+ordinals using ground well-orders. It is therefore available
+in the tower extension. Its entrywise image belongs to the
+ultrapower by countable closure, and each finite node belongs to
+the image tree. This proves the last assertion.
+\end{proof}
+
+\section{Range and independence of height}\label{range}
+The proof uses two different kinds of countable input.
+For old sequences the ordinal value is moved by the tower.
+A suitable new sequence in the collapse gives the exact target
+ordinal, including ordinals omitted by the tower's pointwise range.
+
+\begin{prop}[Full range at one height]\label{local}
+Let $S$ be a canonical set of ordinals in $E$, $T=J_E^\delta(S)$,
+and $W$ small at $\delta$. Then the set in $W$
+\begin{equation}\label{trace}
+             S_W=\{\gamma:J_W^\delta(\gamma)\in T\}
+\end{equation}
+is canonical and $J_W^\delta(S_W)=T$. In particular
+$\ran(J_E^\delta\res\Ord)\subseteq
+  \ran(J_W^\delta\res\Ord)$.
+\end{prop}
+\begin{proof}
+The trace is bounded by any ordinal bounding $T$, since
+$J_W^\delta(\gamma)\ge\gamma$. Fix an arbitrary $\xi$,
+and take the data of Section 3 with $\lambda>\xi$ for the
+given presentation of $W$. The very same $\mathfrak B$
+works over $E$ and over $W$. Over $E$ use the actual graph
+tables, and over $W$ use the name tables for mixed amalgamation.
+Define the collapse formula
+\[
+                   \psi(z)\ \equiv\ m_\xi^{\rm current}(z)\in T.
+\]
+Its parameters all belong to $E$. By~\eqref{sign} over $E$ at
+$\delta$ and the companion equality of minima, Lemma~\ref{trees}
+applies to $R_E(S,\xi)$ and $\psi$ with alphabet $B$.
+
+\step{Old inputs in the intermediate universe}
+For $z\in(B^\omega)^W$ take any tower $k$ at $\delta$ over
+$W$ and its companion $U$. Since $z$ is in $W$,
+\[
+        m_\xi^U(z)= k(m_\xi^W(z))=J_W^\delta(m_\xi^W(z)).
+\]
+Thus $\psi(z)$ in $U$ says $m_\xi^W(z)\in S_W$.
+The companion is a collapse over both $W$ and $E$.
+By homogeneity over $W$ and Lemma~\ref{trees},
+\begin{equation}\label{middle}
+                     p[T_+]^W=R_W(S_W,\xi).
+\end{equation}
+This argument would give no information about missing target
+ordinals if restricted to such $z$.
+
+\step{Full recovery}
+Let $A$ be any set of ordinals of $W$ with
+$R_W(A,\xi)=p[T_+]^W$. Take an arbitrary tower $k$ over $W$
+at $\delta$ with companion $U$ and enumerate in $U$ the support $X$
+given by Lemma~\ref{hit}, using a sequence $z$. We have $X_z=X$. The sequence is also in the tower
+extension $F_k$ by countable-sequence agreement. Therefore
+\[
+\begin{aligned}
+  \xi\in k(A)
+  &\ \Longleftrightarrow\ m_\xi^{F_k}(z)\in k(A)
+   &&\text{by \eqref{exact} and equality of minima}\\
+  &\ \Longleftrightarrow\ z^k\in k(R_W(A,\xi))
+   &&\text{by \eqref{sign}}\\
+  &\ \Longleftrightarrow\ U\models\psi(z)
+   &&\text{by Lemma~\ref{trees}}\\
+  &\ \Longleftrightarrow\ \xi\in T
+   &&\text{by \eqref{exact}.}
+\end{aligned}
+\]
+Only the first two lines evaluate membership in $k(A)$.
+There is no assumption that $k(A)\in U$. Apply this calculation
+to $A=S_W$ using~\eqref{middle}. The trace is independent of
+$\xi$, while the test and the support may vary with $\xi$.
+We have $k(S_W)=T$ for every $k$, so \cite[Theorem 2.3(2)]{B}
+gives canonicity. For $S$ an ordinal, $S_W$ is an ordinal
+by reflection of ordinalhood.
+\end{proof}
+
+For a fixed height write $h^\delta_{EW}$ for this map on
+canonical sets. Injectivity gives uniqueness in~\eqref{triangle}
+and gives composition on every triangle small at $\delta$.
+
+\begin{prop}[Lower tower]\label{lower}
+If $a<\delta$ are supercompacts of $E$, $i:E\to M$ is a tower
+at $a$, and $F=E[G]$, then
+\[
+                  h^\delta_{EF}(S)=i(S)=J_E^a(S)
+\]
+for every canonical set of ordinals.
+\end{prop}
+\begin{proof}
+Let $T=J_E^\delta(S)$. Fix $\xi$ and use the data of Proposition~\ref{local} with
+$P_0=\Q_{<a}$, which is small at $\delta$. Thus $\mathfrak B$
+includes the name tables for passing from $E$ to $F$.
+Also include coding of $V_\gamma$ below $a$ for all $\gamma<a$.
+For the lower tower over $E$ use this very same structure with
+end-extension at $a$ as the auxiliary forcing $Q$. The
+single-structure proof of Lemma~\ref{mix} works verbatim with
+$a\le\delta$ on the $Y$ side, using limits below $a$ and tables
+bounded below $\delta$. All these operations are ground operations.
+For the separate application over $F$ at $\delta$, use the
+mixed version for the extension $E\subseteq F$ by $P_0$.
+The ground trees of Proposition~\ref{local} give
+\[
+                 R_F(h^\delta_{EF}(S),\xi)=p[T_+]^F .
+\]
+
+For $z\in(B^\omega)^F$, its branch through one of the two
+ground trees exists since $F$ is small at $\delta$. Applying $i$
+entrywise to the branch gives
+\[
+ z\in p[T_+]^F
+ \quad\Longleftrightarrow\quad z^i\in i(R_E(S,\xi))
+ \quad\Longleftrightarrow\quad z\in R_F(i(S),\xi).
+\]
+The first equivalence uses the two ground implications, and
+the second is~\eqref{sign} at the lower tower.
+For this use the tower acts on $E$ and its pointwise
+map acts on labels of $B$ in $F$. Its image forcing has cut
+$i(\delta)$, while the auxiliary seed forcing has cut $i(a)$.
+Now repeat the full recovery step of Proposition~\ref{local}
+over $F$ with $i(S)$ in place of $S_F$. Only equality of the
+tests on all sequences of $F$ is used in that step. It follows
+that $J_F^\delta(i(S))=T$, as required.
+\end{proof}
+
+\begin{thm}[Independence of height]\label{height}
+The values $h^a_{EW}(S)$ agree at all supercompact heights $a$
+of $E$ above the forcing size. Denote them by $h_{EW}(S)$.
+They compose on all successive pairs.
+\end{thm}
+\begin{proof}
+Compare any two such heights with a single larger supercompact
+$\delta$. Take it above the sizes of the forcing constructions
+of the companions for both heights in both grounds, including
+the quotients. This is possible by bounding names in $E$, or
+by using the displayed set forcings of \cite[Section 2.7]{B}.
+
+For either height $a$, and either ground $P=E,W$, take a tower
+extension $F$ and companion $U$ at $a$. Let $L$ be the common
+further extension in Section~\ref{inputs}. By Corollary~\ref{preserve}
+the maps $h^\delta_{FL},h^\delta_{UL}$ are the identity on
+canonical sets, by uniqueness in~\eqref{triangle}. Composition
+and Proposition~\ref{lower} give
+\[
+                        h^\delta_{PU}(S)=J_P^a(S).
+\]
+This equality holds in every $\C_a$-extension of $P$. Indeed
+it says that the ground set $J_P^a(S)$ is canonical there
+and its image at $\delta$ is $J_P^\delta(S)$, a statement with
+ground parameters decided by homogeneity.
+
+Now let $U$ be a collapse at $a$ over $W$, hence also over $E$.
+Composition at $\delta$ gives
+\[
+ J_W^a\bigl(h^\delta_{EW}(S)\bigr)
+ =h^\delta_{WU}\bigl(h^\delta_{EW}(S)\bigr)
+ =h^\delta_{EU}(S)=J_E^a(S).
+\]
+Thus $h^a_{EW}=h^\delta_{EW}$. Use one common high cut for
+any given triangle to obtain unrestricted composition.
+\end{proof}
+
+\section{The full expanded model}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose a common height $a$ as in Theorem~\ref{height}.
+Define $d_{EW}$ by substitution in the finite descriptions of
+Lemma~\ref{descriptions}, using $h_{EW}$ on all ordinal and
+canonical parameters. In particular the generator at $\eta$ is
+recomputed at $h_{EW}(\eta)$ and the predicate there is the
+one in $\N^W$. In a common collapse $U$ the two computations
+agree on every such parameter by~\eqref{triangle}. Consequently
+the substituted descriptions exist in $W$ and are independent
+of the presentation, by elementarity of $e^a_{WU}$. The same
+argument for each formula in the expanded language gives
+\[
+                 e^a_{WU}\circ d_{EW}=e^a_{EU},
+              \qquad d_{EW}:\N^E\longrightarrow\N^W
+                        \text{ elementary}.
+\]
+All substitutions on a source set are available in $W$ by
+the ground definability theorem \cite{Ground} and Replacement.
+After further forcing we use the original graphs on those sets.
+Identity and composition follow on the parameters from
+Theorem~\ref{height} and hence on all descriptions.
+The tower normalization follows from Proposition~\ref{lower}
+and elementarity of the actual tower map into $\N^F$.
+The collapse normalization was proved in Theorem~\ref{height}
+by comparison with a higher cut. Conversely, compare any coherent
+system with that normalization through a common collapse.
+Injectivity fixes its actions on canonical parameters and hence
+on all descriptions.
+
+For $A\in N^E$ a set of reals, \cite[Theorem 2.10]{B} gives
+universal Baireness, and \cite[Corollary 2.11]{B} gives
+$\mathrm{AD}_{\R}$ in $N$. Use trees complementing through both
+towers and collapses. In a tower extension the branch for either
+sign on a real lifts entrywise into the ultrapower by countable
+closure. Thus the image of $A$ is its canonical interpretation.
+The companion has the same countable sequences of ordinal labels,
+so the assertion transfers to the collapse by homogeneity.
+Canonical interpretations compose by the tree rank argument.
+Applying $e^a_{WU}$ proves $d_{EW}(A)=A^W$.
+
+For clarity the reverse inclusion $\UB\subseteq N$ also holds.
+We recall the argument from \cite{FS}. Take a homogeneity system
+for $A\in\UB$ with measures of completeness above a chosen
+supercompact $a$, by Martin--Steel--Woodin \cite[Theorem 2.3]{MS}.
+For each pair of comparable nodes the ultrapower factor map
+$k$ agrees on all ordinals with its image by the tower at $a$,
+by \cite[Lemma 4.5(3)]{Steel}. Thus for each ordinal $\theta$
+the ordinal-pairing code for $k\res\theta$ has invariant
+tower image, namely the corresponding code up to $J_E^a(\theta)$.
+It belongs to $N$. Ill-foundedness of a branch direct limit
+is witnessed by an increasing sequence of levels with ordinals
+at the levels descending under the factor maps. Namely, after moving
+representatives successively to later levels, one has
+\[
+  n_m<n_{m+1},\qquad
+  \alpha_{m+1}< k_{x\res n_m,x\res n_{m+1}}(\alpha_m)
+       \quad(m<\omega).
+\]
+Conversely these inequalities witness a descent. Choose a single
+ordinal bound on the witnesses for all bad reals by Collection.
+The countable list of restricted graphs and all witness sequences
+belong to $N$ by \cite[Proposition 2.4]{B}. Testing for these
+witnesses in $N$ recovers the complement of $A$. This proves
+$\PP(\R)\cap N=\UB$ in every world.
+
+Finally for any $X\in N$ choose in $N$ a surjection
+$p:C_\eta\to X$ for nonempty $X$ by \cite[Proposition 2.4]{B}.
+For $A\in N$ a family of countable subsets of $X$, its club test
+is equivalent to
+\[
+             \{u\in\pw{C_\eta}:p\im u\in A\}\in F_\eta .
+\]
+Projection along a surjection preserves clubs in this sense.
+In one direction lift closure functions using a section.
+In the other, close the section of a countable set under the
+witnessing operations and project back, including in the projected
+closure all finite compositions with the section. The required
+countable subsets are present by countable closure. The empty
+case is immediate. This proves preservation for every domain.
+\end{proof}
+
+\begin{cor}[Families at every ordinal level]\label{allfamilies}
+In each $N$ let $A_0=\R$, $A_{\alpha+1}=\PP^N(A_\alpha)$
+and $A_\lambda=\bigcup_{\alpha<\lambda}A_\alpha$ at limits.
+The restrictions to these sets form simultaneous comparisons
+\[
+          d_{EW}\res A_\alpha^E:
+                A_\alpha^E\longrightarrow A_{d_{EW}(\alpha)}^W .
+\]
+At $A_2$ the map agrees with the family comparison on
+$\PP(\UB)\cap N$ specified by \cite[Appendix Z]{FS}.
+For every ordinal $\alpha$ the same maps restrict to elementary
+comparisons of the corresponding $L(A_\alpha)$ models.
+\end{cor}
+\begin{proof}
+Use the definable recursion in $N$ and relativize each formula
+to the specified constructible model. At level two compare
+in a common collapse. The value there is the evaluation of the
+same transported description as in \cite[Appendix Z]{FS}.
+Injectivity of the comparison out of $W$ proves agreement.
+\end{proof}
+
+\section{Exactly when the model stays the same}\label{rigid}
+Berkeley's Theorem 2.24 proves preservation under countably
+distributive proper forcing. For the converse direction of the
+comparison of sets, its proof uses a master condition. Here
+we will be free to choose the tower generic. The common representatives
+of Lemma~\ref{commonrep} work in both universes.
+
+\begin{thm}[Exact preservation]\label{dist}
+For any set forcing extension $W$ of $E$ the following are equivalent.
+\begin{enumerate}
+\item $W$ adds no countable sequences of ordinals.
+\item $\N^E=\N^W$ and $d_{EW}$ is the identity.
+\item $N^E=N^W$.
+\end{enumerate}
+Under these conditions the high tower images of all canonical sets
+agree at every supercompact of $E$ above the forcing size.
+\end{thm}
+\begin{proof}
+Assume (1) and fix such a height $\delta$. Corollary~\ref{preserve} and~\eqref{triangle}
+give the identity on old canonical sets and all ordinals.
+
+\step{Excluding new canonical sets}
+Suppose $S\subseteq\eta$ is canonical in $W$ and $S\notin E$.
+Let $T=J_W^\delta(S)$ and $\theta=J_E^\delta(\eta)=J_W^\delta(\eta)$.
+In $E$ choose common representatives $(X_\xi,f_\xi)$ for all
+$\xi<\theta$ by the construction in Lemma~\ref{commonrep}.
+The exact-decision requirement~\eqref{exact} is a ground forcing
+statement, so these choices constitute a ground set.
+Use a separative presentation $P_0\in V_\delta^E$ and names
+$\dot S,\dot T$. By the tower test in $W$ and the truth lemma
+there is $p\in g$ forcing $\dot S\subseteq\check\eta$,
+$\dot S\notin(\PP(\eta)^E)^\vee$ and simultaneously, for
+each $\xi<\theta$,
+\begin{equation}\label{clubs}
+ \{b\in\pw{X_\xi}: f_\xi(b)\in\dot S
+                   \ \longleftrightarrow\ \xi\in\dot T\}
+                    \text{ contains a club}.
+\end{equation}
+Here $x^\vee$ denotes the check name for $x$ and ground indices
+inside forcing assertions are read as check names.
+
+Choose $\nu<\delta$ large enough that $V_\nu^E$ contains $P_0$
+and all its subsets. In $E$ there are stationarily many countable
+$b\subseteq V_\nu^E$ admitting $q\le p$ with
+\[
+ \forall D'\in b\ (D'\text{ dense in }P_0\ \Longrightarrow\
+                   \exists r\in D'\cap b\ (q\le r)).
+\]
+Indeed in the actual extension close a countable set under any
+given ground club operations and also under choices in $g\cap D'$
+for dense $D'$. The resulting set and the countable list of
+choices are old. Some $q\in g$ below $p$ forces that whole old
+list to belong pointwise to the generic, hence lies below each
+choice by separativity. This witnesses the ground assertion.
+Only stationarily many such $b$ are needed.
+
+Choose a tower $i:E\to M$ at $\delta$ through this stationary
+condition. In $M$ take $q\le i(p)$ witnessing the displayed
+property at $i\im V_\nu^E$. Thus for every ground dense set
+$D'\subseteq P_0$, $q\le i(r)$ for some $r\in D'$.
+In particular $q$ decides $i(\xi)\in i(\dot T)$ for each
+$\xi<\theta$.
+
+For every such $\xi$, $q$ forces that $i\im X_\xi$ belongs to
+the club in the image of~\eqref{clubs} at index $i(\xi)$.
+To see this, take ground names for finitary club operations
+witnessing~\eqref{clubs} below $p$. For each operation and
+each tuple from $X_\xi$, use the dense set deciding its value
+below $p$, together with the conditions incompatible with $p$.
+The preceding property of $q$ forces the image value on the
+image tuple to lie in $i\im X_\xi$. The seed is countable in
+$M$. This proves the assertion simultaneously for all the
+supports, with no bound on the ranks of their elements.
+
+Now $i(f_\xi)(i\im X_\xi)=\xi$, so
+\[
+       q\forcesf_{i(P_0)}\
+          \xi\in i(\dot S)\quad\longleftrightarrow\quad
+                         i(\xi)\in i(\dot T).
+\]
+Consequently $q$ decides every bit of $i(\dot S)$ below
+$i(\eta)=\theta$. The decided set belongs to $M$ by Separation
+using its forcing relation. This contradicts $i(p)$ forcing
+$i(\dot S)$ outside the old power set of $i(\eta)$ in $M$.
+
+\step{The expanded hierarchy}
+We have $C_\eta^E=C_\eta^W$ for all $\eta$. The comparison fixes
+these generators as sets as well as pointwise. Induct through
+the levels of $L(C_\eta)[F_\eta]$. On the common base the map
+is the identity. At a common level fixed pointwise the predicate
+tests agree by elementarity. The same definitions over the same
+set structure therefore produce exactly the same next level,
+again fixed pointwise. Limits are unions. This proves (2).
+The implication (2) to (3) is immediate, and (3) implies (1)
+by countable closure of $N^W$ and $N^E\subseteq E$.
+\end{proof}
+
+\begin{cor}
+For arbitrary set forcing, restriction gives elementary maps of
+the internal HODs for both the pure and the expanded language.
+For forcing adding no countable sequences these HODs are equal
+on the two sides.
+\end{cor}
+\begin{proof}
+Use the definitions by set-level satisfaction with the indicated
+predicate, Theorem~\ref{main} and Theorem~\ref{dist}.
+\end{proof}
+
+\begin{cor}[A boundary for fixed ordinals]
+If a regular uncountable cardinal $\rho$ of $E$ acquires countable
+cofinality in $W$, then $d_{EW}(\rho)>\rho$. If the first uncountable
+ordinal of $E$ becomes countable, the critical point is $\omega_1^E$.
+In particular there is no system on all extensions with the additional
+requirement of fixing every ordinal.
+\end{cor}
+\begin{proof}
+Countable closure computes countable cofinality correctly in both
+models. Elementarity and monotonicity prove the first assertion.
+The models compute $\omega_1$ correctly and an elementary embedding
+fixes every countable ordinal by a real code.
+\end{proof}
+
+\begin{cor}[An absolute description by two trees]\label{abs}
+For each old canonical $S$ and each ordinal $\xi$, at any chosen
+cut $\delta$ above the forcing size, the same pair of trees
+from the ground computes $R_W(d_{EW}S,\xi)$ on all sequences
+in $W$ for the data of Section 3. The data can be fixed for all
+forcings in $V_\delta$ at once, after relabelling their
+conditions by ordinals.
+\end{cor}
+\begin{proof}
+For the last assertion let the table in~\eqref{table} have a
+further query coordinate $P\in s$ coding a poset on an ordinal
+below $d_s$. The table is then a subset of
+$s^2\times d_s^2$ and admits the same bound and selection
+operations. Include the chosen presentation as an upper
+constant and choose a fragment containing it and the graph
+name, with $d_s$ above the size of the presentation. The
+same code copies the entry for this particular poset.
+Nothing in the ground operations depends on that choice.
+The first assertion is the intermediate claim of
+Proposition~\ref{local} and Theorem~\ref{height}.
+\end{proof}
+
+\section{Higher images fixed by lower towers}\label{absorption}
+Here we use an additional part of the Berkeley manuscript.
+The point is to compare computation in a tower ultrapower
+with computation in its outer universe at a \emph{higher} cut.
+We make this dependence explicit.
+
+\begin{lem}[Local comparison above the first tower]\label{up}
+Let $i:E\to M\subseteq F=E[G]$ be a tower at $a$, and let
+$\delta>a$ be supercompact in $E$. Then $i(\delta)=\delta$.
+For every canonical set of ordinals $S$ of $M$,
+\[
+                      J_M^\delta(S)=J_F^\delta(S).
+\]
+Here we use \cite[Lemma 2.30]{B} and Corollary~\ref{preserve}.
+\end{lem}
+\begin{proof}
+The number of tower representatives into each $\gamma<\delta$
+on standard supports is $<\delta$ by inaccessibility. Every
+representative into $\delta$ has bounded range. This proves
+$i(\delta)=\delta$. Both models see $\delta$ supercompact,
+by elementarity and small forcing. They agree on countable
+ordinal sequences. The local input of \cite[Lemma 2.30]{B} is
+that each member of $V_\delta^F$ lies in an intermediate
+$M[H]\subseteq F$ by countably closed forcing of size $<\delta$
+over $M$, stationarily correct in $F$ below $\delta$.
+Also $M$ is stationarily correct in $F$ by
+\cite[Corollary 2.18]{B}.
+
+First, every set of ordinals of size $<\delta$ in $F$ is
+covered by a set in $M$ of $M$-size $<\delta$. By small forcing
+cover it in $E$ by such a set $A$. For each $\xi\in A$ choose
+in $E$ a representative for $\xi$ in the lower tower below
+some condition, with ordinal values. To cover the value in the
+\emph{actual} generic, take a maximal antichain of such choices
+for each $\xi$. This gives a collection $D_0$ of $<\delta$
+representing functions on standard supports. In $M$ take the
+union of the ranges of all functions in $i(D_0)$. This is
+small at $\delta$ since their domains are small there and
+$i(a)<\delta$. It covers $A$ by evaluating the successful
+representatives at their seeds. Consequently any function in
+$F$ on countable subsets of an ordinal below $\delta$ with
+ordinal values can be placed in one of the above $M[H]$.
+Indeed its range is small, and an $M$-enumeration of a cover
+codes the function by an element of $V_\delta^F$. We may
+include finitely many such functions and tower conditions
+simultaneously.
+
+We explain preservation of representatives to avoid presuming
+that the full tower posets in $M$ and $F$ coincide. In $M$ use
+Lemma~\ref{commonrep} for trivial forcing to choose a canonical representative
+$f_\xi$ for each needed ordinal $\xi$ at $\delta$, on a support
+of size $<\delta$. This means that evaluation at the pointwise
+seed is forced to be $\xi$. Reindex onto an ordinal below
+$\delta$. Choices need only be made up to any given set bound.
+By Corollary~\ref{preserve} these representatives keep their
+values in each of the intermediate extensions just described.
+
+Induct on $\xi$ to show that $f_\xi$ still represents $\xi$
+in $F$. For $\eta<\xi$, the comparison $f_\eta<f_\xi$ holds
+on a club on the joint support in $M$, by the tower test.
+This club remains a club in $F$ since there are no new
+countable sequences over $M$. Thus the value is at least $\xi$.
+If it could exceed $\xi$, take a condition $b$ and a function
+$g$ representing $\xi$ below $b$ with $g<f_\xi$ there. Refine
+$b$ so the inequality holds pointwise, using a joint ordinal
+support of size $<\delta$. Put $b,g$ into one intermediate
+$M[H]$ as above. Stationarity of $b$ descends. Inside $M[H]$
+some stronger stationary condition forces $g$ to have value
+$\eta<\xi$, so after refining on a joint support it agrees
+pointwise with $f_\eta$. That condition stays stationary in
+$F$ by the local input. This contradicts the choice of $b$
+by the inductive assertion.
+
+Finally $\xi\in J_M^\delta(S)$ is equivalent to $f_\xi$
+taking values in $S$ on a club. For the opposite sign the
+complement contains a club. The clubs persist and the same
+representatives apply in $F$. Canonicity of $S$ there follows
+also from $\N^M=\N^F$. This proves the equality.
+\end{proof}
+
+\begin{thm}[Absorption]\label{absorb}
+For $a<\delta$ supercompact in $E$ and $S$ a canonical set
+of ordinals of $E$, put $T=J_E^\delta(S)$. Then $T\in N^E$
+and
+\[
+                J_E^a(T)=T.
+\]
+In particular the ordinal ranges at $\delta$ consist of fixed
+points of every lower supercompact tower.
+If $W$ is obtained by forcing of size $<a$, then
+$d_{EW}(T)=T$. This includes forcing adding reals.
+\end{thm}
+\begin{proof}
+Take an arbitrary tower $i$ at $a$ and write $M,F$ as in
+Lemma~\ref{up}. The action on sets of ordinals is defined by
+the forcing relation. Thus
+\[
+  i(T)=J_M^\delta(i(S))
+      =J_F^\delta(i(S))
+      =J_E^\delta(S)=T .
+\]
+The second equality is Lemma~\ref{up}. The third is
+Proposition~\ref{lower} and the range identity. Independence
+for this lower tower puts $T$ in $N^E$ by \cite[Theorem 2.3]{B}.
+In $W$, $T=J_W^\delta(d_{EW}S)$, so there too $T$ is canonical
+and fixed at $a$. Apply~\eqref{triangle} at $a$ and injectivity.
+\end{proof}
+
+\begin{cor}[Parameters fixed across forcing]
+If the forcing has size $<a$ for a supercompact $a$, then
+$\N^E$ and $\N^W$ agree on every formula with parameters
+consisting of old reals and finitely many $J_E^\delta(S)$,
+where $S$ is canonical and $\delta>a$ is supercompact in $E$.
+This includes a proper class of ordinal parameters.
+\end{cor}
+\begin{proof}
+Apply Theorems~\ref{absorb} and~\ref{main}. For one fixed
+$\delta$ the ordinal images are unbounded.
+\end{proof}
+
+\section{Internal graphs and additional predicates}
+For this section fix supercompacts $a<\delta$. Write
+$\mathcal J_\delta^E$ for the external binary relation on $N^E$
+whose pairs are $(S,J_E^\delta(S))$ for sets of ordinals $S$
+in $N^E$. Theorem~\ref{absorb} ensures that all outputs are
+in the indicated model.
+
+\begin{thm}[Internal restrictions]\label{graphs}
+For every ordinal $\eta$,
+\[
+       G_{\delta,\eta}^E=J_E^\delta\res C_\eta^E\ \in N^E.
+\]
+This is a Boolean embedding into $C_{J_E^\delta(\eta)}^E$
+preserving countable intersections. In particular the restriction
+of the ordinal action to any ordinal belongs to $N^E$.
+\end{thm}
+\begin{proof}
+We use the coding argument of \cite[Propositions 3.1 and 3.2,
+Theorem 3.3]{B}. Here the embedding to be coded comes from a
+generic tower with critical point $\omega_1$, so the large
+critical point hypothesis of their Theorem 3.3 is unavailable.
+
+Let $\theta=J_E^\delta(\eta)$. For $\xi<\theta$ put
+\[
+ U_\xi=\{S\in C_\eta^E:\xi\in J_E^\delta(S)\}.
+\]
+These are countably complete $N^E$-ultrafilters on $\eta$.
+Indeed any countable list of arguments belongs to $N^E$ by
+countable closure. An actual tower embedding preserves the
+Boolean operations and countable intersections, and agrees
+with the displayed action on each argument and the result.
+By Proposition 3.1 each $U_\xi$ belongs to $N^E$.
+Let $\pi_\eta$ assign to each internal countably complete
+ultrafilter its index in the uniform well-order of Proposition
+3.2, computed in $(\N^E,\eta)$. Use absolute ordinal pairing
+to code
+\[
+                c_{\delta,\eta}^E=
+                    \langle\pi_\eta(U_\xi):\xi<\theta\rangle
+\]
+as a set of ordinals. The issue is membership of this entire
+code in $N^E$.
+
+Take any tower $i:E\to M\subseteq F$ at $a$. Since
+$i(\delta)=\delta$, Lemma~\ref{up} and $\N^M=\N^F$ give
+\[
+               i(c_{\delta,\eta}^E)=c_{\delta,i(\eta)}^F.
+\]
+For this equality the code in $M$ may simply be evaluated
+by its defining formula. Individual ultrafilters, the uniform
+indices and the whole indexing length agree on the two sides.
+The defining formula for the code uses no lower supercompact
+parameter. The same formula over the companion collapse $U$
+gives exactly the code in $F$. Indeed $\N^F=\N^U$, and the
+common further extension of \cite[Theorem 2.31]{B} preserves
+the $\delta$-images from both sides by Corollary~\ref{preserve}.
+Both forcings have presentations of size $<\delta$. The one
+over $F$ uses subsets of the collapse of size $a$, and the one
+over $U$ is a quotient of the lower tower followed by that
+forcing. Nice names for subsets of the collapse, and even the
+Boolean completion of this iteration, have size $<\delta$ by
+inaccessibility.
+
+The set of ordinals computed in $U$ is defined from $\delta$
+and $i(\eta)=J_E^a(\eta)$, fixed ground ordinals. Homogeneity
+decides every bit. Consequently $i(c_{\delta,\eta}^E)$ is
+independent of the lower generic, as required by
+\cite[Theorem 2.3(2)]{B}. Inside $N^E$ decode using $\pi_\eta$
+and recover the graph by $S\mapsto\{\xi<\theta:S\in U_\xi\}$.
+Restrict to ordinal arguments for the last assertion.
+\end{proof}
+
+\begin{cor}[Amenability]
+The expansion of $(N^E,\in)$ by any collection of these individual
+higher tower predicates satisfies Separation and Replacement
+for formulas using the predicates.
+\end{cor}
+\begin{proof}
+On $V_\rho^{N^E}$ a predicate is read from the set graph in
+Theorem~\ref{graphs} at $\eta=\rho+1$, restricting both
+coordinates to the level. For any given finite list of formulas
+close a sufficiently large rank under bounds on the ranks of
+existential witnesses for the subformulas. Such bounds exist
+in $E$ by Collection, since the structure and the finitely many
+predicates are definable there. Taking a limit of countably
+many such steps gives a reflecting level. The level and the
+restricted predicates are sets in $N^E$, so its set satisfaction
+relation computes the desired subset or functional image inside
+$N^E$. This asserts a scheme for individual predicates and
+makes no uniform assertion quantifying over the heights.
+\end{proof}
+
+\begin{thm}[Comparison with the higher action named]\label{expanded}
+If $W$ is obtained by forcing of size $<a$, then
+\[
+ d_{EW}:(\N^E,\mathcal J_\delta^E)
+                    \ \longrightarrow\;
+                 (\N^W,\mathcal J_\delta^W)
+         \quad\text{is elementary},\qquad
+ d_{EW}(G_{\delta,\eta}^E)=G_{\delta,d_{EW}(\eta)}^W .
+\]
+This holds with all the higher supercompact heights of $E$
+above $a$ named by separate predicates.
+\end{thm}
+\begin{proof}
+Use the formula defining the relation by the tower forcing
+test on pairs in $N$. In a tower at $a$ it gives identical
+relations in $M$ and $F$ by Lemma~\ref{up}, and in $F$ and $U$
+by the same common extension argument as in Theorem~\ref{graphs}.
+Thus the actual lower tower map is elementary into the expanded
+companion. This argument only needs the relation on pairs,
+even if the companion lacks a supercompact below $\delta$.
+Transfer each formula by homogeneity as in
+Lemma~\ref{descriptions}. The parameters for the relation
+symbols are the unchanged higher ordinals, and only finitely
+many occur in a formula. Both maps into a common collapse
+at $a$ are therefore elementary in this language. Their
+factorization in Section 6 proves the assertion. The graph in
+Theorem~\ref{graphs} is uniquely specified from the relation
+and $\eta$, giving the displayed identity.
+\end{proof}
+
+\section{Two limits of the conclusion}\label{limits}
+The internal restrictions concern sets of ordinals. The higher
+action cannot itself be the restriction of an elementary self-map
+of $N^E$, since it sends the definable $\omega_1^E$ to $\delta$.
+There is a separate distinction between a graph in the outer
+universe and a graph in its canonical model.
+
+\begin{prop}[Where the comparison graph lives]
+For forcing of size $<a$ and supercompacts $a<\delta$ as above,
+in $W$ one has
+\[
+ d_{EW}\res C_\eta^E
+   = (G_{\delta,d_{EW}(\eta)}^W)^{-1}\circ G_{\delta,\eta}^E.
+\]
+The graph on the left belongs to $N^W$ if and only if the
+old graph $G_{\delta,\eta}^E$ does. There are extensions in
+which even $d_{EW}\res C_\omega^E$ does not belong to $N^W$.
+\end{prop}
+\begin{proof}
+Use~\eqref{triangle} and injectivity. The new graph belongs
+to $N^W$ by Theorem~\ref{graphs}. Compose in either direction
+inside that model to get the equivalence.
+
+For the example, force with finite conditions to add more
+Cohen reals than the old continuum. This preserves cardinals,
+so the old subsets of $\omega$ are uncountable in $W$ and
+have size strictly below its continuum. If their collection
+belonged to $N^W$, it would be uncountable there and would
+contain a perfect set by determinacy. Since $N^W$ has all
+the reals of $W$, this is impossible. The domain of the
+purported internal graph would be that collection.
+\end{proof}
+
+\begin{cor}[Identical canonical data with opposite answers to CH]
+There are successive extensions $P\subseteq W$ with
+$P\models\neg\mathrm{CH}$, $W\models\mathrm{CH}$ and
+$\N^P=\N^W$. The comparison is the identity, and the
+relations $\mathcal J_\delta$ agree for every sufficiently high
+supercompact $\delta$ of $P$.
+\end{cor}
+\begin{proof}
+First add enough Cohen reals to obtain $P$. Then use countable
+partial functions from $\omega_1$ to the old continuum ordered
+by extension to collapse its cardinality to $\aleph_1$.
+This forcing is countably closed and adds no reals.
+Apply Theorem~\ref{dist}. Both extensions retain a proper
+class of supercompacts. This example uses only countably closed
+forcing in its second step. In particular \cite[Theorem 2.24
+and the proof of Theorem 2.3(4)]{B} already gives the equality
+and preservation of high images, since properness preserves
+the relevant club tests. For the identity assertion, use
+uniqueness in~\eqref{triangle}.
+\end{proof}
+
+In particular no test on these common canonical data alone can
+recover ambient CH. This also illustrates why invariance of an
+internal HOD here is distinct from a claim about ambient HOD.
+
+\section{What Lean checks}\label{lean}
+The repository \href{https://github.com/vltanh/lean4-canonical-model-sealing}
+{\texttt{lean4-canonical-model-sealing}} uses Lean 4.19 and
+Mathlib. Its theorems are set-sized statements with explicit
+hypotheses. The list in \texttt{Audit.lean} exposes their axiom
+dependencies. Hypotheses on the mathematical structures are
+visible in the declaration types and do not appear as axioms.
+
+\step{Section 3}
+\texttt{Terms.split} proves the two-block decomposition for
+term operations with pairing and substitution.
+\texttt{end\_often} uses countable intersections and concentration
+below a bound. \texttt{Tables.mixed} proves mixed amalgamation
+under the coding, truth and closure hypotheses. In particular
+\texttt{Tables.copy} obtains the matching table from the
+end-extension bound. The proof of \texttt{pullback\_dense} uses
+a seed meeting a specified dense set. The existence of that
+generic seed by stationary reflection is an argument on paper.
+The file \texttt{Minimum.lean} treats possible values as sets
+of ordinals. It proves the decision lemma from amalgamation,
+extension to a deciding condition and monotonicity. It proves
+monotonicity from inclusion of the corresponding subruns and
+the pointwise inclusion of values from lifting runs.
+
+\step{Sections 4 and 5}
+\texttt{simultaneous\_limits} and \texttt{end\_from\_cover}
+distinguish the covering set from the input. The two large
+sets in \texttt{Comparison.minimum} are the cover requirements
+and the image decisions. The branch lemmas check separation by
+a rank and transfer on the two signs. \texttt{Chart.bit} uses a
+decision in the outer forcing at the exact input. It does not
+assume a decision in the second image forcing. The declaration
+\texttt{range\_inclusion} quantifies over the source set, tower
+generic and arbitrary target ordinal. It takes the invariance
+criterion and the local data specified in \texttt{Chart} as
+hypotheses. \texttt{Reading.lower\_range} checks the second use
+of the argument for the lower tower candidate. The remaining
+files prove the cancellation, companion, height and composition
+arguments. \texttt{Model.descend} uses Mathlib first-order
+elementary embeddings in an arbitrary language.
+
+\step{Scope of the verification}
+These deductions do not constitute a formal derivation of
+Theorem~\ref{main} from large cardinals. In particular the code
+does not construct forcing extensions, derive the table hypotheses
+from inaccessibility and the forcing theorem, construct the
+tower ultrapower or its companion, or prove the existence of
+the presentation certificates from stationarity. The passage
+from canonical parameters to the entire class hierarchy, and
+the applications in Sections 7--10, are proofs on paper.
+
+\begin{thebibliography}{99}
+\bibitem{B} Berkeley Inner Model Theory Group,
+\href{https://math.berkeley.edu/~goldberg/Papers/CanonicalModel.pdf}{\emph{A canonical model of set theory}},
+manuscript dated December 27, 2026, pp.~2--16.
+\bibitem{FS} \href{https://github.com/vltanh/lean4-ub-powerset-sealing/blob/main/paper/FullSealing.pdf}{\emph{Full Sealing for the uB-powerset}},
+research manuscript, December 2026. See also the repository
+\href{https://github.com/vltanh/lean4-eta-sealing}{\emph{Countable sequences and Sealing for the uB-powerset}}.
+\bibitem{Jech} T.~Jech, \emph{Set Theory}, third millennium ed.,
+Springer, 2003.
+\bibitem{Larson} P.~B. Larson, \emph{The Stationary Tower},
+University Lecture Series 32, AMS, 2004.
+\bibitem{Ground} R.~Laver, Certain very large cardinals are not
+created in small forcing extensions, \emph{Ann. Pure Appl. Logic}
+\textbf{149} (2007), 1--6.
+\bibitem{MS} S.~M\"uller and G.~Sargsyan,
+\href{https://doi.org/10.1016/j.aim.2025.110357}{Towards a generic
+absoluteness theorem for Chang models}, \emph{Adv. Math.}
+\textbf{476} (2025), 110357.
+\bibitem{Pov} A.~Poveda,
+\href{https://arxiv.org/abs/2612.36019}{\emph{The failure of the
+Ultimate-$L$ conjecture}}, preprint, December 2026.
+\bibitem{Steel} J.~R. Steel, \emph{The derived model theorem},
+\href{https://math.berkeley.edu/~steel/papers/dm.pdf}{author's manuscript},
+Section~4.
+\end{thebibliography}
+\end{document}

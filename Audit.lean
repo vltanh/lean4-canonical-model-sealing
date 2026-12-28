@@ -1,0 +1,31 @@
+import Canonical
+open Canonical
+#print axioms Terms.split
+#print axioms concentrates_of_inter
+#print axioms end_often
+#print axioms Tables.copy
+#print axioms Tables.mixed
+#print axioms dense_below_seed
+#print axioms pullback_dense
+#print axioms hull_image
+#print axioms image_union
+#print axioms Outcomes.monotone_of_subruns
+#print axioms Outcomes.decisions_of_amalgamation
+#print axioms Outcomes.pointwise
+#print axioms Outcomes.old_support
+#print axioms simultaneous_limits
+#print axioms end_from_cover
+#print axioms image_samples
+#print axioms Comparison.minimum
+#print axioms separated
+#print axioms lift_sign
+#print axioms Reading.exact_bit
+#print axioms Reading.full_range
+#print axioms Reading.lower_range
+#print axioms range_inclusion
+#print axioms trace_alone_fails
+#print axioms Action.companion
+#print axioms Action.height
+#print axioms Action.triangle
+#print axioms Model.descend
+#print axioms Model.composition
